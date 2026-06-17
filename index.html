@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>潜在人格画像名片</title>
+    <meta
+      name="description"
+      content="通过开放式 AI 漫谈、社交兴趣记录和自我量表，生成动态的人格画像名片与交友重合度分析。"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="主导航">
+        <a class="logo" href="#top" aria-label="潜在人格画像名片首页">
+          <span class="logo-mark">P</span>
+          Persona Mirror
+        </a>
+        <div class="nav-links">
+          <a href="#chat">AI 漫谈</a>
+          <a href="#sources">兴趣读取</a>
+          <a href="#card">动态名片</a>
+          <a href="#match">重合度</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-grid" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Implicit personality profile</p>
+          <h1 id="hero-title">不再只问“你觉得自己是谁”，而是观察你如何表达自己。</h1>
+          <p class="hero-lede">
+            传统问卷容易受自我认知偏差影响。这个网页原型通过任意话题的 AI 漫谈、社交视频浏览偏好和自填 MBTI/兴趣描述，
+            生成一张可以翻面的动态人格画像名片：正面呈现潜在人格与兴趣，背面呈现自我认知中的自己。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#chat">开始漫谈分析</a>
+            <a class="button ghost" href="#card">查看名片</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="人格画像实时摘要">
+          <div class="pulse-card">
+            <div class="pulse-orbit"></div>
+            <p class="mini-label">实时人格倾向</p>
+            <strong id="heroArchetype">探索型共鸣者</strong>
+            <span id="heroInsight">开放性高、表达细腻、兴趣正在形成画像。</span>
+          </div>
+          <div class="metric-strip">
+            <div>
+              <span id="openMetric">72</span>
+              <small>开放性</small>
+            </div>
+            <div>
+              <span id="socialMetric">58</span>
+              <small>外向性</small>
+            </div>
+            <div>
+              <span id="interestMetric">64</span>
+              <small>兴趣广度</small>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section process" aria-labelledby="process-title">
+        <p class="eyebrow">How it works</p>
+        <h2 id="process-title">三层信息共同生成一张更接近真实行为的交友简历</h2>
+        <div class="process-grid">
+          <article>
+            <span>01</span>
+            <h3>开放式漫谈</h3>
+            <p>聊天机器人不抛出固定测试题，而是从你的措辞、关注点、情绪和叙事习惯中推断人格维度。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>兴趣行为记录</h3>
+            <p>可粘贴或导入小红书、抖音、B 站等浏览主题，得到兴趣分布与生活方式标签。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>自我认知对照</h3>
+            <p>输入你自测的 MBTI 与兴趣描述，系统将比较“我以为的自己”和“行为中呈现的自己”。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chat" class="section workspace" aria-labelledby="chat-title">
+        <div class="section-heading">
+          <p class="eyebrow">AI free talk</p>
+          <h2 id="chat-title">和 AI 任意聊天，逐步生成潜在人格标签</h2>
+          <p>
+            这里展示的是前端原型：聊天分析使用本地关键词与语义线索模拟，后续可接入真实大模型 API。
+            你可以聊今天看的视频、最近的烦恼、旅行、学习、关系或任何话题。
+          </p>
+        </div>
+
+        <div class="chat-layout">
+          <div class="chat-card">
+            <div class="chat-window" id="chatWindow" aria-live="polite">
+              <div class="message bot">
+                <span>AI</span>
+                <p>你好，我不会像问卷一样连续提问。你可以随便说说最近让你有感觉的一件事，我会从表达方式中慢慢理解你。</p>
+              </div>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <label class="sr-only" for="chatInput">输入聊天内容</label>
+              <textarea
+                id="chatInput"
+                rows="3"
+                placeholder="例如：最近一直在刷城市漫游 vlog，也想学摄影，但又担心自己三分钟热度……"
+              ></textarea>
+              <button class="button primary" type="submit">发送并分析</button>
+            </form>
+          </div>
+
+          <aside class="analysis-card" aria-label="聊天人格分析">
+            <h3>聊天中的潜在人格</h3>
+            <div class="trait-bars" id="traitBars"></div>
+            <div class="tag-cloud" id="implicitTags"></div>
+            <div class="ai-note">
+              <strong id="aiSummaryTitle">等待更多表达样本</strong>
+              <p id="aiSummary">
+                发送几段自然对话后，这里会显示更稳定的 MBTI 类似标签、大五人格倾向和情绪/兴趣线索。
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="sources" class="section data-section" aria-labelledby="sources-title">
+        <div class="section-heading">
+          <p class="eyebrow">Social interest import</p>
+          <h2 id="sources-title">模拟连接社交视频类 App，分析兴趣爱好分配</h2>
+          <p>
+            为了保护隐私，本原型不真正读取账号数据。你可以勾选平台并粘贴最近浏览主题，系统会生成兴趣雷达和生活方式标签。
+          </p>
+        </div>
+
+        <div class="source-grid">
+          <form class="source-card" id="sourceForm">
+            <fieldset>
+              <legend>选择要分析的平台</legend>
+              <label><input type="checkbox" value="小红书" checked> 小红书</label>
+              <label><input type="checkbox" value="抖音" checked> 抖音</label>
+              <label><input type="checkbox" value="B 站" checked> B 站</label>
+              <label><input type="checkbox" value="微博"> 微博</label>
+            </fieldset>
+
+            <label for="historyInput">粘贴浏览主题、收藏标题或关键词</label>
+            <textarea id="historyInput" rows="8">城市漫游 vlog，胶片摄影，独立音乐，心理学科普，MBTI，咖啡店探店，旅行攻略，手账排版，纪录片，学习方法，猫咪日常，复古穿搭</textarea>
+
+            <button class="button primary" type="submit">分析兴趣分布</button>
+          </form>
+
+          <div class="interest-card">
+            <h3>兴趣分布</h3>
+            <div class="interest-list" id="interestList"></div>
+            <div class="source-summary" id="sourceSummary">
+              你的兴趣画像偏向审美体验、知识探索与轻社交生活方式。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="card" class="section card-section" aria-labelledby="card-title">
+        <div class="section-heading">
+          <p class="eyebrow">Dynamic profile card</p>
+          <h2 id="card-title">生成一张可以翻面的动态人格画像名片</h2>
+          <p>正面由聊天与兴趣行为生成，背面由用户自填量表形成，用来展示自我认知与潜在画像的差距。</p>
+        </div>
+
+        <div class="card-workbench">
+          <form class="self-form" id="selfForm">
+            <h3>填写自我认知</h3>
+            <label for="nameInput">昵称</label>
+            <input id="nameInput" type="text" value="未命名的探索者">
+
+            <label for="mbtiInput">你测出来的 MBTI</label>
+            <select id="mbtiInput">
+              <option>INFP</option>
+              <option>INFJ</option>
+              <option>INTP</option>
+              <option>INTJ</option>
+              <option>ENFP</option>
+              <option>ENFJ</option>
+              <option>ENTP</option>
+              <option>ENTJ</option>
+              <option>ISFP</option>
+              <option>ISFJ</option>
+              <option>ISTP</option>
+              <option>ISTJ</option>
+              <option>ESFP</option>
+              <option>ESFJ</option>
+              <option>ESTP</option>
+              <option>ESTJ</option>
+            </select>
+
+            <label for="selfInterestInput">你如何描述自己的兴趣</label>
+            <textarea id="selfInterestInput" rows="5">喜欢安静地探索新鲜事物，重视审美、真实关系和持续成长。</textarea>
+
+            <button class="button primary" type="submit">更新名片反面</button>
+          </form>
+
+          <div class="profile-card-shell">
+            <button class="flip-button" id="flipCard" type="button" aria-pressed="false">翻转名片</button>
+            <article class="profile-card" id="profileCard" aria-label="动态人格画像名片">
+              <div class="profile-face profile-front">
+                <div class="card-topline">
+                  <span>Implicit side</span>
+                  <span id="cardConfidence">样本稳定度 42%</span>
+                </div>
+                <h3 id="cardName">未命名的探索者</h3>
+                <p id="cardArchetype">探索型共鸣者</p>
+                <div class="card-tags" id="cardTags"></div>
+                <div class="mini-dashboard">
+                  <div>
+                    <span id="cardMbti">INFP-like</span>
+                    <small>潜在 MBTI 倾向</small>
+                  </div>
+                  <div>
+                    <span id="cardTopInterest">审美 / 知识</span>
+                    <small>核心兴趣</small>
+                  </div>
+                </div>
+                <p class="card-copy" id="cardCopy">
+                  你倾向从体验和意义中理解世界，对新想法、影像、音乐与自我成长主题敏感。
+                </p>
+              </div>
+
+              <div class="profile-face profile-back">
+                <div class="card-topline">
+                  <span>Self side</span>
+                  <span>问卷 / 自述</span>
+                </div>
+                <h3 id="selfName">未命名的探索者</h3>
+                <p>自我认知 MBTI：<strong id="selfMbti">INFP</strong></p>
+                <p id="selfInterestText">喜欢安静地探索新鲜事物，重视审美、真实关系和持续成长。</p>
+                <div class="gap-box">
+                  <span>认知差距分析</span>
+                  <p id="gapAnalysis">
+                    当前潜在画像与自我认知基本一致；继续聊天与导入兴趣记录后，差距会更细化。
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="match" class="section match-section" aria-labelledby="match-title">
+        <div class="section-heading">
+          <p class="eyebrow">Friendship resume</p>
+          <h2 id="match-title">用这份交友简历测试兴趣重合度</h2>
+          <p>输入另一位用户的兴趣关键词，系统会对比你的人格标签和兴趣分布，给出适合开启聊天的话题。</p>
+        </div>
+
+        <div class="match-panel">
+          <form id="matchForm" class="match-form">
+            <label for="friendInput">对方的兴趣关键词</label>
+            <textarea id="friendInput" rows="5">电影，旅行，咖啡，心理学，摄影，猫，播客，城市散步</textarea>
+            <button class="button primary" type="submit">计算重合度</button>
+          </form>
+
+          <div class="match-result" aria-live="polite">
+            <div class="match-score">
+              <span id="matchScore">68%</span>
+              <small>兴趣重合度</small>
+            </div>
+            <div>
+              <h3 id="matchTitle">可以从“城市散步 + 摄影”聊起</h3>
+              <p id="matchText">
+                你们都对审美体验、轻旅行和心理探索有兴趣，适合用具体经历而不是抽象标签开启对话。
+              </p>
+              <div class="tag-cloud" id="matchTags"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Persona Mirror 是一个概念网页原型。真实产品接入社交平台数据时，应采用用户授权、最小化采集、本地优先分析和随时删除机制。</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
