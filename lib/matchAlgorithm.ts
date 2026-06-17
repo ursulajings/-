@@ -69,19 +69,31 @@ export function calculateMatch(profileA: MatchProfile, profileB: MatchProfile): 
     profileB.aiProfile?.bigFivePrediction.openness ?? profileB.selfProfile?.bigFive.openness ?? 60;
 
   const complementPoints = [
-    aExtra > bExtra + 12 ? "你更偏表达，对方更偏倾听" : "你们在表达节奏上相对接近",
-    bOpen > aOpen + 12 ? "对方可能带来更多新观点和探索感" : "你们都适合从熟悉主题慢慢深入"
+    aExtra > bExtra + 12
+      ? "你更偏表达，对方更偏倾听，适合形成自然的对话节奏"
+      : "你们在表达节奏上相对接近，适合通过稳定回应建立安全感",
+    bOpen > aOpen + 12
+      ? "对方可能带来更多新观点和探索感，你可以补充更细腻的情绪视角"
+      : "你们都适合从熟悉主题慢慢深入，让关系在安全节奏中展开"
   ];
 
   const possibleFriction = [
     Math.abs(aExtra - bExtra) > 28
-      ? "表达频率差异较大时，容易把回复速度误解为态度问题"
-      : "主要摩擦可能来自对细节和节奏的期待不同",
-    "建议把匹配结果当作理解彼此的提示，而不是关系结论"
+      ? "如果对方回复较慢，你可能会误解为冷淡，可以提前理解彼此的表达节奏"
+      : "你们对细节和节奏的期待可能不同，适合把偏好说得更清楚",
+    "匹配结果适合作为理解彼此的提示，而不是关系结论"
   ];
 
   const seedTopics = commonInterests.length > 0 ? commonInterests : unique([...interestsA, ...interestsB]).slice(0, 5);
-  const icebreakers = seedTopics.slice(0, 6).map((topic) => `聊聊你最近和「${topic}」有关的一次体验`);
+  const topicTemplates = [
+    (topic: string) => `最近一次让你对「${topic}」产生共鸣的经历`,
+    (topic: string) => `你理想中和「${topic}」有关的一天会是什么样`,
+    (topic: string) => `你是从什么时候开始关注「${topic}」的`,
+    (topic: string) => `如果推荐一个「${topic}」内容，你会推荐什么`
+  ];
+  const icebreakers = seedTopics
+    .slice(0, 6)
+    .map((topic, index) => topicTemplates[index % topicTemplates.length](topic));
 
   return {
     interestOverlap,
@@ -93,9 +105,14 @@ export function calculateMatch(profileA: MatchProfile, profileB: MatchProfile): 
     icebreakers:
       icebreakers.length > 0
         ? icebreakers
-        : ["最近看过的一部电影", "理想中的旅行方式", "你怎么看 MBTI", "最近一次情绪成长的经历"],
+        : [
+            "最近看过的一部让你有共鸣的电影",
+            "理想中的旅行方式",
+            "你怎么看 MBTI 和人格测试",
+            "最近一次让你感到成长的经历"
+          ],
     summary: `你们的兴趣重合度约为 ${interestOverlap} 分，适合从 ${
       commonInterests.slice(0, 3).join("、") || "共同生活体验"
-    } 等轻松但有深度的话题开始。`
+    } 等轻松但有深度的话题开始，让理解在安全和自然的节奏中展开。`
   };
 }
