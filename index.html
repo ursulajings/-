@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MEMirror（人格镜像）是一个面向真实用户的人格探索网页 Demo，通过 AI 自然聊天、自我认知填写和兴趣数据模拟生成动态人格画像。"
+    />
+    <title>MEMirror（人格镜像）｜AI 人格探索 Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#landing" aria-label="MEMirror 首页">
+          <span class="brand-mark">ME</span>
+          <span>
+            <strong>MEMirror</strong>
+            <small>人格镜像</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="主要导航">
+          <a href="#chat">AI 聊天</a>
+          <a href="#self">自我认知</a>
+          <a href="#interests">兴趣画像</a>
+          <a href="#result">人格名片</a>
+          <a href="#report">差距报告</a>
+        </nav>
+        <button class="ghost-button small" id="clearDataTop">清除数据</button>
+      </header>
+
+      <main>
+        <section class="hero section reveal" id="landing">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="pulse-dot"></span>
+              AI Personality Mirror Demo
+            </div>
+            <h1>MEMirror（人格镜像）</h1>
+            <p class="subtitle">你认识的是你以为的自己，还是行为中的真实自己？</p>
+            <p class="hero-lead">
+              通过 AI 自然聊天、兴趣数据和自我认知，生成你的动态人格画像，温和地看见
+              “行为中的我” 与 “自我认知中的我”。
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" data-scroll="#onboarding">开始探索我的人格镜像</button>
+              <button class="secondary-button" data-scroll="#result">查看示例画像</button>
+            </div>
+            <div class="privacy-pill">
+              <span>隐私提示</span>
+              数据仅用于生成你的个人画像，demo 不会真实连接第三方平台，可随时清除本地数据。
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="人格镜像预览">
+            <div class="orb-card floating">
+              <div class="mirror-ring">
+                <div class="avatar-core">ME</div>
+              </div>
+              <div class="mini-stat">
+                <span>表达风格</span>
+                <strong id="heroStyle">温和 / 细腻</strong>
+              </div>
+              <div class="mini-stat">
+                <span>兴趣密度</span>
+                <strong id="heroInterest">心理学 · 音乐 · 电影</strong>
+              </div>
+              <div class="signal-grid">
+                <span>探索型</span>
+                <span>共情感</span>
+                <span>深度交流</span>
+                <span>审美驱动</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="capabilities section reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Core Capabilities</p>
+            <h2>不是问卷测试，而是把多个 “我” 放在同一面镜子里。</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="glass-card feature-card">
+              <span class="feature-icon">✦</span>
+              <h3>AI 自然聊天分析</h3>
+              <p>自由聊天中捕捉表达方式、关注主题、情绪线索、价值偏好和社交风格。</p>
+            </article>
+            <article class="glass-card feature-card">
+              <span class="feature-icon">◐</span>
+              <h3>兴趣数据画像</h3>
+              <p>模拟连接社交与内容平台，或手动选择兴趣比例，观察你的注意力结构。</p>
+            </article>
+            <article class="glass-card feature-card">
+              <span class="feature-icon">⇄</span>
+              <h3>自我认知差距报告</h3>
+              <p>比较 “AI 观察到的我” 与 “自我认知中的我”，输出温和、非诊断化建议。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section reveal" id="onboarding">
+          <div class="section-heading compact">
+            <p class="eyebrow">Onboarding</p>
+            <h2>先告诉 MEMirror：你今天想探索什么？</h2>
+          </div>
+          <div class="glass-card onboarding-card">
+            <div class="stepper" aria-label="引导步骤">
+              <span class="active" data-step-dot="1">1</span>
+              <span data-step-dot="2">2</span>
+              <span data-step-dot="3">3</span>
+            </div>
+
+            <div class="onboarding-step active" data-step="1">
+              <h3>Step 1：选择探索目标</h3>
+              <div class="choice-grid" id="goalChoices">
+                <button data-goal="了解真实自我">了解真实自我</button>
+                <button data-goal="发现兴趣结构">发现兴趣结构</button>
+                <button data-goal="生成交友简历">生成交友简历</button>
+                <button data-goal="比较 MBTI 认知差距">比较 MBTI 认知差距</button>
+              </div>
+            </div>
+
+            <div class="onboarding-step" data-step="2">
+              <h3>Step 2：填写基础昵称</h3>
+              <label class="field">
+                <span>你希望 MEMirror 怎么称呼你？</span>
+                <input id="nicknameInput" type="text" maxlength="20" placeholder="例如：小镜 / Echo / 阿南" />
+              </label>
+            </div>
+
+            <div class="onboarding-step" data-step="3">
+              <h3>Step 3：选择兴趣数据体验方式</h3>
+              <div class="choice-grid two">
+                <button data-interest-mode="manual">手动选择兴趣标签</button>
+                <button data-interest-mode="sample">使用示例数据体验</button>
+              </div>
+            </div>
+
+            <div class="wizard-actions">
+              <button class="ghost-button" id="prevStep">上一步</button>
+              <button class="primary-button" id="nextStep">下一步</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section reveal" id="chat">
+          <div class="section-heading">
+            <p class="eyebrow">AI Chat Analysis</p>
+            <h2>随便聊，不需要把自己塞进标准答案。</h2>
+          </div>
+          <div class="chat-layout">
+            <div class="glass-card chat-panel">
+              <div class="chat-header">
+                <div>
+                  <strong>MEMirror AI</strong>
+                  <span>自然表达观察中 · 非诊断</span>
+                </div>
+                <button class="ghost-button small" id="seedChat">给我一个聊天灵感</button>
+              </div>
+              <div class="messages" id="chatMessages" aria-live="polite"></div>
+              <form class="chat-input" id="chatForm">
+                <input
+                  id="chatText"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="聊聊最近喜欢的东西、烦恼、朋友关系、学习工作状态……"
+                />
+                <button class="primary-button" type="submit">发送</button>
+              </form>
+            </div>
+
+            <aside class="glass-card signal-panel">
+              <div class="panel-title">
+                <h3>人格信号捕捉</h3>
+                <span id="signalConfidence">正在积累线索</span>
+              </div>
+              <div class="signal-list" id="signalList"></div>
+              <button class="primary-button full" id="generateProfileFromChat">生成我的人格画像</button>
+              <p class="fine-print">分析仅基于当前 demo 对话文本，用于自我探索参考，不构成心理诊断。</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section reveal" id="self">
+          <div class="section-heading">
+            <p class="eyebrow">Self Perception</p>
+            <h2>填写你以为的自己：轻量、可跳过、可随时修改。</h2>
+          </div>
+          <form class="glass-card form-grid" id="selfForm">
+            <label class="field">
+              <span>我的 MBTI</span>
+              <select id="mbti">
+                <option value="">不确定 / 暂不填写</option>
+                <option>INTJ</option>
+                <option>INTP</option>
+                <option>ENTJ</option>
+                <option>ENTP</option>
+                <option>INFJ</option>
+                <option>INFP</option>
+                <option>ENFJ</option>
+                <option>ENFP</option>
+                <option>ISTJ</option>
+                <option>ISFJ</option>
+                <option>ESTJ</option>
+                <option>ESFJ</option>
+                <option>ISTP</option>
+                <option>ISFP</option>
+                <option>ESTP</option>
+                <option>ESFP</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span>我认为自己的 5 个关键词</span>
+              <input id="keywords" type="text" placeholder="例如：理性、慢热、共情、自由、审美" />
+            </label>
+            <label class="field">
+              <span>我的兴趣爱好</span>
+              <textarea id="hobbies" rows="4" placeholder="写下你主动投入时间的事情"></textarea>
+            </label>
+            <label class="field">
+              <span>我的社交方式</span>
+              <select id="socialStyle">
+                <option>更喜欢一对一深聊</option>
+                <option>喜欢热闹和群体活动</option>
+                <option>慢热，但熟了以后话很多</option>
+                <option>线上表达更多，线下需要安全感</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>我的优势</span>
+              <textarea id="strengths" rows="4" placeholder="例如：能照顾他人情绪，学习快，有审美判断"></textarea>
+            </label>
+            <label class="field">
+              <span>我的困扰</span>
+              <textarea id="struggles" rows="4" placeholder="例如：容易想太多，表达真实需求有点困难"></textarea>
+            </label>
+            <label class="field">
+              <span>朋友眼中的我</span>
+              <textarea id="friendsView" rows="4" placeholder="别人通常怎么评价你？"></textarea>
+            </label>
+            <label class="field">
+              <span>我希望别人如何认识我</span>
+              <textarea id="desiredView" rows="4" placeholder="你想被怎样理解、靠近和记住？"></textarea>
+            </label>
+            <div class="form-actions span-2">
+              <button class="secondary-button" type="button" id="fillSelfSample">填入示例</button>
+              <button class="primary-button" type="submit">保存自我认知</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="section reveal" id="interests">
+          <div class="section-heading">
+            <p class="eyebrow">Interest Data</p>
+            <h2>模拟你的兴趣数据：连接平台或手动调整注意力比例。</h2>
+          </div>
+          <div class="interest-layout">
+            <div class="glass-card">
+              <div class="panel-title">
+                <h3>平台模拟连接</h3>
+                <span>Demo 不会读取真实账号</span>
+              </div>
+              <div class="platform-grid" id="platformGrid"></div>
+              <div class="notice">
+                所有 “连接” 均为 demo 体验，用于生成示例兴趣画像，不会访问小红书、抖音、B站、微博、豆瓣或网易云音乐数据。
+              </div>
+            </div>
+            <div class="glass-card">
+              <div class="panel-title">
+                <h3>手动兴趣标签</h3>
+                <button class="ghost-button small" id="useSampleInterests">使用示例兴趣</button>
+              </div>
+              <div class="tag-cloud" id="interestTagCloud"></div>
+              <div class="interest-sliders" id="interestSliders"></div>
+              <button class="primary-button full" id="generateInterestChart">生成兴趣分布图</button>
+            </div>
+            <div class="glass-card interest-chart-card">
+              <div class="panel-title">
+                <h3>兴趣结构</h3>
+                <span id="interestSummary">选择标签后生成</span>
+              </div>
+              <canvas id="interestCanvas" width="320" height="320" aria-label="兴趣环形图"></canvas>
+              <div class="chart-legend" id="interestLegend"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section reveal" id="result">
+          <div class="section-heading">
+            <p class="eyebrow">Dynamic Personality Card</p>
+            <h2>一张可翻转的人格画像名片。</h2>
+          </div>
+          <div class="result-layout">
+            <div class="card-stage">
+              <div class="personality-card" id="personalityCard" tabindex="0" aria-label="可翻转人格画像名片">
+                <div class="card-face card-front">
+                  <div class="card-topline">
+                    <span>AI 观察到的我</span>
+                    <strong id="cardNickname">MEMirror User</strong>
+                  </div>
+                  <h3 id="aiHeadline">深度表达的温柔探索者</h3>
+                  <div class="chip-row" id="aiKeywords"></div>
+                  <div class="radar-wrap">
+                    <canvas id="bigFiveCanvas" width="260" height="220" aria-label="大五人格雷达图"></canvas>
+                  </div>
+                  <div class="card-metrics" id="aiMetrics"></div>
+                </div>
+                <div class="card-face card-back">
+                  <div class="card-topline">
+                    <span>自我认知中的我</span>
+                    <strong id="selfMbtiBack">MBTI 未填写</strong>
+                  </div>
+                  <h3 id="selfHeadline">我希望被认真理解，而不是被快速定义。</h3>
+                  <div class="chip-row" id="selfKeywordsBack"></div>
+                  <div class="back-content" id="selfBackContent"></div>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card result-actions">
+              <h3>生成结果</h3>
+              <p>
+                MEMirror 会把聊天线索、自我认知和兴趣结构合成为一张动态名片。结果仅供探索，不会固定定义你。
+              </p>
+              <button class="primary-button full" id="generateFullProfile">生成 / 更新人格画像</button>
+              <button class="secondary-button full" id="flipCard">翻转人格名片</button>
+              <button class="ghost-button full" data-scroll="#report">查看认知差距报告</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section reveal" id="report">
+          <div class="section-heading">
+            <p class="eyebrow">Gap Analysis</p>
+            <h2>把 “行为中的我” 和 “我以为的我” 温和地放在一起。</h2>
+          </div>
+          <div class="report-grid">
+            <div class="glass-card report-main">
+              <div class="panel-title">
+                <h3>认知差距分析报告</h3>
+                <button class="primary-button small" id="generateReport">生成报告</button>
+              </div>
+              <div id="gapReport" class="report-content"></div>
+            </div>
+            <aside class="glass-card ethics-card">
+              <h3>隐私与伦理说明</h3>
+              <ul>
+                <li>用户数据只用于当前人格画像生成。</li>
+                <li>Demo 不会真的连接第三方平台。</li>
+                <li>你可以清除所有 localStorage 本地数据。</li>
+                <li>分析结果仅供参考，不进行心理诊断。</li>
+                <li>MEMirror 不给用户贴固定标签，只描述当前线索中的倾向。</li>
+              </ul>
+              <button class="danger-button full" id="clearData">清除所有本地数据 / 重新开始</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section reveal" id="friends">
+          <div class="section-heading">
+            <p class="eyebrow">Social Resume & Match</p>
+            <h2>把人格画像变成一份温柔、真实的交友简历。</h2>
+          </div>
+          <div class="friend-layout">
+            <div class="glass-card resume-card">
+              <div class="panel-title">
+                <h3>我的交友简历</h3>
+                <button class="primary-button small" id="generateResume">生成交友简历</button>
+              </div>
+              <div id="friendResume" class="resume-content"></div>
+            </div>
+            <div class="glass-card match-card">
+              <h3>兴趣重合度测试</h3>
+              <label class="field">
+                <span>选择一个示例用户</span>
+                <select id="sampleUserSelect"></select>
+              </label>
+              <button class="secondary-button full" id="runMatch">计算匹配度</button>
+              <div id="matchResult" class="match-result"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
