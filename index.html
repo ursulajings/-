@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MEMirror 人格镜像</title>
+    <meta
+      name="description"
+      content="MEMirror 是一个通过自然聊天、兴趣数据与自我填写生成动态人格画像的交互式人格探索网页。"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <nav class="topbar" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="MEMirror 首页">
+          <span class="brand-mark">ME</span>
+          <span>
+            <strong>MEMirror</strong>
+            <small>人格镜像</small>
+          </span>
+        </a>
+        <div class="nav-links" role="tablist" aria-label="页面分区">
+          <button class="nav-link is-active" data-target="collect" role="tab" aria-selected="true">行为采集</button>
+          <button class="nav-link" data-target="self" role="tab" aria-selected="false">自我认知</button>
+          <button class="nav-link" data-target="card" role="tab" aria-selected="false">人格名片</button>
+          <button class="nav-link" data-target="match" role="tab" aria-selected="false">交友匹配</button>
+        </div>
+      </nav>
+
+      <section class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">AI personality mirror for real self-exploration</p>
+          <h1>看见“我以为的自己”和“行为中的自己”</h1>
+          <p class="hero-text">
+            MEMirror 不是传统人格测试，而是把自然聊天、兴趣行为和自我描述组合成一张可翻转的人格画像名片，帮助你温和地理解自己在不同场景里的多面表达。
+          </p>
+          <div class="hero-actions">
+            <button class="primary-action" data-target="collect">开始和小ME聊天</button>
+            <button class="secondary-action" data-target="card">预览人格名片</button>
+          </div>
+          <p class="disclaimer">
+            重要提示：AI 分析不是医学诊断，也不是绝对人格结论；它是一种基于行为线索的自我探索工具。
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="产品核心机制">
+          <div class="mirror-orb">
+            <span>ME</span>
+          </div>
+          <div class="flow-row">
+            <span>自然表达</span>
+            <span>兴趣轨迹</span>
+            <span>自我填写</span>
+          </div>
+          <div class="comparison-card">
+            <div>
+              <strong>正面</strong>
+              <p>AI 观察到的“行为中的我”</p>
+            </div>
+            <div>
+              <strong>反面</strong>
+              <p>用户自我认知中的“我”</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="page-section is-visible" id="collect" aria-labelledby="collect-title">
+        <div class="section-heading">
+          <p class="eyebrow">Step 01 · Behavior signals</p>
+          <h2 id="collect-title">收集用户行为，生成 AI 观察人格</h2>
+          <p>通过自然聊天与兴趣数据，观察表达方式、关注点、情绪倾向、社交态度、决策方式和兴趣偏好。</p>
+        </div>
+
+        <div class="two-column">
+          <article class="chat-shell card">
+            <div class="card-header">
+              <div class="avatar" aria-hidden="true">
+                <span class="avatar-face">⌒</span>
+              </div>
+              <div>
+                <h3>AI 聊天页 · 小ME</h3>
+                <p>支持文字与语音入口的自然聊天，不做连续问卷式追问。</p>
+              </div>
+              <button class="voice-button" id="voiceButton" type="button">语音聊</button>
+            </div>
+
+            <div class="chat-window" id="chatWindow" aria-live="polite">
+              <div class="message bot">
+                <span class="sender">小ME</span>
+                <p>你好呀，我是小ME。你可以随便聊最近的生活、学习、兴趣或心情，我会像朋友一样回应，并在旁边慢慢整理人格线索。</p>
+              </div>
+              <div class="message user">
+                <span class="sender">你</span>
+                <p>最近有点焦虑，不知道以后想做什么。</p>
+              </div>
+              <div class="message bot">
+                <span class="sender">小ME</span>
+                <p>听起来你最近在思考未来方向。你更担心的是选择太多，还是害怕自己选错？</p>
+              </div>
+            </div>
+
+            <form class="chat-input" id="chatForm">
+              <label class="sr-only" for="chatText">和小ME聊天</label>
+              <input id="chatText" type="text" placeholder="随便说点什么：生活、学习、兴趣、情绪、人际关系……">
+              <button type="submit">发送</button>
+            </form>
+
+            <div class="signal-panel">
+              <h4>小ME 正在观察的行为线索</h4>
+              <div class="signal-grid" id="signalGrid">
+                <span>表达细腻度</span>
+                <span>情绪词密度</span>
+                <span>分享欲</span>
+                <span>未来关注</span>
+                <span>关系敏感度</span>
+                <span>决策方式</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="interest-shell card">
+            <div class="card-header">
+              <div>
+                <h3>兴趣数据页</h3>
+                <p>导入或填写兴趣数据，只分析主题，不公开具体浏览内容。</p>
+              </div>
+              <span class="privacy-pill">隐私可控</span>
+            </div>
+
+            <div class="source-grid">
+              <button class="source-card" data-source="小红书" type="button">
+                <span>小红书</span>
+                <small>收藏 / 浏览历史帖子</small>
+              </button>
+              <button class="source-card" data-source="抖音" type="button">
+                <span>抖音</span>
+                <small>收藏 / 浏览历史帖子</small>
+              </button>
+              <button class="source-card" data-source="B 站" type="button">
+                <span>B 站</span>
+                <small>收藏 / 浏览历史帖子</small>
+              </button>
+            </div>
+
+            <div class="upload-box">
+              <label for="interestText">也可以手动输入兴趣关键词</label>
+              <textarea id="interestText" rows="4" maxlength="180">心理学、电影、旅行、校园生活、情绪成长、学习方法、生活方式</textarea>
+              <button id="analyzeInterest" type="button">生成兴趣分布</button>
+            </div>
+
+            <div class="privacy-list" aria-label="隐私说明">
+              <div>用户可随时删除数据</div>
+              <div>系统只分析主题标签</div>
+              <div>不会展示具体浏览内容</div>
+              <div>不会公开给其他用户</div>
+            </div>
+
+            <div class="interest-result">
+              <div class="chart-card">
+                <canvas id="interestPie" width="240" height="240" aria-label="兴趣饼图"></canvas>
+              </div>
+              <div>
+                <h4>高频主题</h4>
+                <ul class="topic-list" id="topicList"></ul>
+                <h4>兴趣词云</h4>
+                <div class="word-cloud" id="wordCloud"></div>
+                <p class="stability" id="interestStability">兴趣稳定度：高 · 隐性兴趣推测：心理理解、关系观察、审美体验</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="self" aria-labelledby="self-title">
+        <div class="section-heading">
+          <p class="eyebrow">Step 02 · Self perception</p>
+          <h2 id="self-title">自我认知填写页</h2>
+          <p>用轻量卡片收集“我认为的自己”。每一项都可以跳过，降低测试压力。</p>
+        </div>
+
+        <div class="self-layout">
+          <article class="card self-form-card">
+            <div class="test-links">
+              <a href="https://www.16personalities.com/ch" target="_blank" rel="noreferrer">MBTI 测试连接</a>
+              <a href="https://openpsychometrics.org/tests/IPIP-BFFM/" target="_blank" rel="noreferrer">大五人格测试连接</a>
+            </div>
+
+            <form class="self-form" id="selfForm">
+              <label>
+                <span>自填 MBTI</span>
+                <select id="mbtiInput">
+                  <option>INFJ</option>
+                  <option>INFP</option>
+                  <option>INTJ</option>
+                  <option>INTP</option>
+                  <option>ENFP</option>
+                  <option>ENFJ</option>
+                  <option>ENTP</option>
+                  <option>ENTJ</option>
+                  <option>ISFJ</option>
+                  <option>ISFP</option>
+                  <option>ISTJ</option>
+                  <option>ISTP</option>
+                  <option>ESFJ</option>
+                  <option>ESFP</option>
+                  <option>ESTJ</option>
+                  <option>ESTP</option>
+                </select>
+              </label>
+
+              <label>
+                <span>用三个词形容你自己</span>
+                <input id="keywordsInput" type="text" value="敏感、认真、慢热" maxlength="30">
+              </label>
+
+              <label>
+                <span>你的兴趣爱好</span>
+                <input id="hobbiesInput" type="text" value="阅读、心理学、看电影、旅行" maxlength="60">
+              </label>
+
+              <label>
+                <span>你认为自己的社交风格</span>
+                <select id="socialInput">
+                  <option>慢热但重视深度交流</option>
+                  <option>外向主动，喜欢认识新朋友</option>
+                  <option>安静观察，熟悉后会表达很多</option>
+                  <option>社交能量随场景变化</option>
+                </select>
+              </label>
+
+              <label>
+                <span>你希望别人如何认识你</span>
+                <input id="wishInput" type="text" value="希望别人看到我温柔、靠谱，也有自己的想法。" maxlength="70">
+              </label>
+
+              <label>
+                <span>50 字以内自我介绍</span>
+                <textarea id="bioInput" rows="3" maxlength="50">我喜欢理解人和世界，也希望在关系里保持真诚和边界。</textarea>
+              </label>
+
+              <button type="submit">保存到人格名片</button>
+            </form>
+          </article>
+
+          <aside class="self-preview card">
+            <h3>“自我认知中的我”预览</h3>
+            <div class="preview-tags" id="selfPreviewTags"></div>
+            <p id="selfPreviewBio"></p>
+            <div class="mini-metrics">
+              <div><strong id="selfMbtiPreview">INFJ</strong><span>MBTI</span></div>
+              <div><strong>开放</strong><span>优势感知</span></div>
+              <div><strong>深度</strong><span>社交偏好</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-section" id="card" aria-labelledby="card-title">
+        <div class="section-heading">
+          <p class="eyebrow">Step 03 · Mirror card</p>
+          <h2 id="card-title">动态人格画像名片</h2>
+          <p>点击翻转名片，在“行为中的我”和“自我认知中的我”之间来回查看，并理解差异。</p>
+        </div>
+
+        <div class="card-page-grid">
+          <div class="flip-stage">
+            <div class="profile-card" id="profileCard">
+              <article class="profile-face profile-front">
+                <div class="profile-face-header">
+                  <span>正面 · 行为中的我</span>
+                  <strong>小ME AI 观察</strong>
+                </div>
+                <p class="ai-summary" id="aiSummary">
+                  你像一个温柔的深度观察者：在表达中关注情绪、关系和未来选择，也保留着对安全感的需要。
+                </p>
+                <div class="tag-row" id="aiTags">
+                  <span>高开放性</span>
+                  <span>深度交流</span>
+                  <span>情绪敏感</span>
+                  <span>审慎决策</span>
+                </div>
+                <div class="dual-charts">
+                  <div>
+                    <h4>AI 推测 · 大五人格</h4>
+                    <canvas id="aiBigFiveRadar" width="260" height="220" aria-label="AI 大五人格雷达图"></canvas>
+                  </div>
+                  <div>
+                    <h4>AI 推测 · MBTI 倾向</h4>
+                    <canvas id="aiMbtiRadar" width="260" height="220" aria-label="AI MBTI 倾向雷达图"></canvas>
+                  </div>
+                </div>
+                <div class="profile-bottom">
+                  <div>
+                    <h4>可能的优势</h4>
+                    <p>共情力、审美感、复盘能力、对关系氛围敏锐。</p>
+                  </div>
+                  <div>
+                    <h4>可能的盲区</h4>
+                    <p>容易过度预演风险，在选择前消耗较多情绪能量。</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="profile-face profile-back">
+                <div class="profile-face-header">
+                  <span>反面 · 自我认知中的我</span>
+                  <strong id="cardMbti">INFJ</strong>
+                </div>
+                <p class="ai-summary" id="cardBio">
+                  我喜欢理解人和世界，也希望在关系里保持真诚和边界。
+                </p>
+                <div class="tag-row" id="cardKeywords">
+                  <span>敏感</span>
+                  <span>认真</span>
+                  <span>慢热</span>
+                </div>
+                <div class="dual-charts">
+                  <div>
+                    <h4>自填问卷 · 大五人格</h4>
+                    <canvas id="selfBigFiveRadar" width="260" height="220" aria-label="自填大五人格雷达图"></canvas>
+                  </div>
+                  <div>
+                    <h4>自填问卷 · MBTI 倾向</h4>
+                    <canvas id="selfMbtiRadar" width="260" height="220" aria-label="自填 MBTI 倾向雷达图"></canvas>
+                  </div>
+                </div>
+                <div class="profile-bottom">
+                  <div>
+                    <h4>自认为的兴趣</h4>
+                    <p id="cardHobbies">阅读、心理学、看电影、旅行</p>
+                  </div>
+                  <div>
+                    <h4>希望被如何认识</h4>
+                    <p id="cardWish">希望别人看到我温柔、靠谱，也有自己的想法。</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside class="card-actions card">
+            <button id="flipCard" type="button">翻转名片</button>
+            <button id="downloadCard" type="button">下载人格卡片摘要</button>
+            <button id="shareCard" type="button">复制分享文案</button>
+            <button class="ghost-button" data-target="self" type="button">编辑自我认知内容</button>
+          </aside>
+        </div>
+
+        <article class="gap-report card">
+          <div class="report-header">
+            <div>
+              <p class="eyebrow">Gentle gap report</p>
+              <h3>自我认知差距分析</h3>
+            </div>
+            <span>温和解释，不做批判</span>
+          </div>
+          <div class="report-grid">
+            <div>
+              <h4>MBTI 差距</h4>
+              <p>你自填的倾向更偏内向深思，但聊天中展现出较强的回应能力和分享欲。这可能说明你不是不喜欢社交，而是更偏好安全、熟悉、有深度的交流环境。</p>
+            </div>
+            <div>
+              <h4>性格关键词差距</h4>
+              <p>你用“慢热”描述自己，小ME 也观察到审慎的一面；同时你在谈到兴趣和未来时表达很主动，说明你在感兴趣的领域会更外显。</p>
+            </div>
+            <div>
+              <h4>兴趣差距</h4>
+              <p>自填兴趣集中在阅读与心理学，而浏览兴趣也出现生活方式、电影和旅行内容，显示你可能通过轻松内容调节情绪与获取灵感。</p>
+            </div>
+            <div>
+              <h4>关系建议</h4>
+              <p>这不代表你不真实，而说明你在不同场景中可能展现出不同面向。可以把“自我认知”当作内在价值，把“行为观察”当作外部线索。</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="page-section" id="match" aria-labelledby="match-title">
+        <div class="section-heading">
+          <p class="eyebrow">Step 04 · Friend matching</p>
+          <h2 id="match-title">交友简历与兴趣重合度匹配</h2>
+          <p>基于人格画像和兴趣分布，更深度地认识彼此，而不是把页面做成普通交友软件。</p>
+        </div>
+
+        <div class="match-layout">
+          <article class="card matcher">
+            <h3>上传或选择另一个用户的人格名片</h3>
+            <div class="persona-picker" role="group" aria-label="选择对方人格卡">
+              <button class="persona is-selected" data-persona="A" type="button">同学 A · 电影旅行</button>
+              <button class="persona" data-persona="B" type="button">朋友 B · 游戏科技</button>
+              <button class="persona" data-persona="C" type="button">伙伴 C · 运动生活</button>
+            </div>
+            <label class="upload-card">
+              <span>或粘贴对方名片关键词</span>
+              <textarea id="friendKeywords" rows="4">电影、心理学、旅行、校园生活、情绪成长</textarea>
+            </label>
+            <button id="runMatch" type="button">计算匹配度</button>
+          </article>
+
+          <article class="card match-result">
+            <h3>匹配结果</h3>
+            <div class="score-row">
+              <div><strong id="interestScore">78%</strong><span>兴趣重合度</span></div>
+              <div><strong id="personalityScore">64%</strong><span>性格互补度</span></div>
+              <div><strong id="chatScore">81%</strong><span>聊天风格匹配度</span></div>
+            </div>
+            <div class="match-copy">
+              <h4>共同兴趣</h4>
+              <p id="commonInterests">心理学、电影、旅行、情绪成长</p>
+              <h4>互补点</h4>
+              <p id="complementPoint">你更偏表达，对方更偏倾听，适合从轻松话题慢慢进入深度交流。</p>
+              <h4>推荐破冰话题</h4>
+              <p id="icebreakers">最近看过的一部电影、理想中的旅行方式、对 MBTI 的看法、校园生活中最治愈的瞬间</p>
+              <h4>相处建议</h4>
+              <p id="relationshipTip">先交换兴趣故事，再谈观点差异；对方可能需要一点时间建立安全感。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>MEMirror 人格镜像</strong>
+      <span>用行为线索与自我叙述，共同照见更完整的自己。</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
